@@ -1,51 +1,39 @@
-# Artwork Finder
+# iTunes Artwork Finder
 
-A self-hosted web app for searching iTunes / Apple Music content and opening high-resolution artwork.
+A self-hosted web app for finding high-resolution artwork from iTunes / Apple Music.
 
 ## Features
 
-- Search albums, songs, artists, movies, apps, podcasts, audiobooks, ebooks, and TV shows
-- Generate multiple artwork sizes from Apple artwork URLs
-- Copy artwork links quickly
-- Open artwork in a new tab
-- Run locally or deploy with Docker
+- Search by keyword
+- Search by Apple Music or iTunes link
+- Search by numeric Apple ID
+- Open 300px, 600px, 1200px, and 3000px artwork links
+- Run with Docker
+- Self-hosted PHP API backend
 
-## Run with Docker
+## Run locally
 
-```bash
-docker compose up -d --build
-```
+    docker compose up -d --build
 
-Open:
+Then open:
 
-```text
-http://localhost:8080
-```
+    http://localhost:8080
 
-## Run with PHP built-in server
+## Deploy
 
-```bash
-php -S localhost:8080
-```
+Clone the repository:
 
-Open:
+    git clone https://github.com/uintldev/itunes-artwork-finder.git
+    cd itunes-artwork-finder
 
-```text
-http://localhost:8080
-```
+Start the service:
 
-## Deploy on a VPS
+    docker compose up -d --build
 
-```bash
-git clone https://github.com/uintldev/artwork-finder.git
-cd artwork-finder
-docker compose up -d --build
-```
+Default port:
 
-## Notes
-
-This project uses Apple's public iTunes Search API.
+    http://localhost:8080
 
 ## License
 
-MIT License.
+Released under the Unlicense.

@@ -7,12 +7,14 @@ const artworkSizes = [300, 600, 1200, 3000];
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+
   const formData = new FormData(form);
   const params = new URLSearchParams();
 
   for (const [key, value] of formData.entries()) {
-    if (String(value).trim() !== '') {
-      params.set(key, String(value).trim());
+    const text = String(value).trim();
+    if (text !== '') {
+      params.set(key, text);
     }
   }
 
@@ -38,10 +40,10 @@ form.addEventListener('submit', async (event) => {
 function renderResults(items) {
   results.innerHTML = '';
 
-  const withArtwork = items.filter((item) => item.artworkUrl100 || item.artworkUrl60 || item.artworkUrl30);
+  const withArtwork = items.filter((item) => getArtwork(item));
 
   if (withArtwork.length === 0) {
-    setStatus('No artwork found. Try another search term, country, media type, or entity.');
+    setStatus('No artwork found. Try another search term, Apple Music/iTunes link, country, media type, or entity.');
     return;
   }
 
@@ -55,15 +57,15 @@ function renderResults(items) {
     const image = node.querySelector('.art');
     const links = node.querySelector('.links');
 
-    const artwork = item.artworkUrl100 || item.artworkUrl60 || item.artworkUrl30;
+    const artwork = getArtwork(item);
     const preview = makeArtworkUrl(artwork, 600);
     const itemTitle = item.collectionName || item.trackName || item.artistName || 'Untitled';
     const creator = item.artistName || 'Unknown artist';
     const year = item.releaseDate ? new Date(item.releaseDate).getFullYear() : '';
 
     title.textContent = itemTitle;
-    meta.textContent = [creator, year].filter(Boolean).join(' • ');
-    kind.textContent = [item.wrapperType, item.kind, item.primaryGenreName].filter(Boolean).join(' • ');
+    meta.textContent = [creator, year].filter(Boolean).join(' - ');
+    kind.textContent = [item.wrapperType, item.kind, item.primaryGenreName].filter(Boolean).join(' - ');
     image.src = preview;
     image.alt = `${itemTitle} artwork`;
 
@@ -76,11 +78,11 @@ function renderResults(items) {
       link.rel = 'noopener noreferrer';
       link.textContent = `${size}px`;
       links.appendChild(link);
+      links.appendChild(document.createTextNode(' '));
     }
 
     const copyButton = document.createElement('button');
     copyButton.type = 'button';
-    copyButton.className = 'copy-link';
     copyButton.textContent = 'Copy 3000px';
     copyButton.addEventListener('click', async () => {
       const url = makeArtworkUrl(artwork, 3000);
@@ -96,14 +98,31 @@ function renderResults(items) {
   }
 }
 
+function getArtwork(item) {
+  return item.artworkUrl100 || item.artworkUrl60 || item.artworkUrl30 || '';
+}
+
 function makeArtworkUrl(url, size) {
   if (!url) return '';
 
-  let nextUrl = String(url);
-  nextUrl = nextUrl.replace(/\d+x\d+bb\.(jpg|jpeg|png|webp)$/i, `${size}x${size}bb.$1`);
-  nextUrl = nextUrl.replace(/\d+x\d+-999\.(jpg|jpeg|png|webp)$/i, `${size}x${size}-999.$1`);
-  nextUrl = nextUrl.replace(/\d+x\d+sr\.(jpg|jpeg|png|webp)$/i, `${size}x${size}sr.$1`);
-  return nextUrl;
+  const text = String(url);
+  const patterns = [
+    /\d+x\d+(bb|cc|sr|bf|mv)?\.(jpg|jpeg|png|webp)$/i,
+    /\d+x\d+-999\.(jpg|jpeg|png|webp)$/i,
+  ];
+
+  for (const pattern of patterns) {
+    if (pattern.test(text)) {
+      return text.replace(pattern, (match, suffix, extension) => {
+        if (match.includes('-999.')) {
+          return `${size}x${size}-999.${extension}`;
+        }
+        return `${size}x${size}${suffix || 'bb'}.${extension}`;
+      });
+    }
+  }
+
+  return text;
 }
 
 function setStatus(message) {
