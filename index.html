@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artwork Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Self-hosted artwork search</p>
+        <h1>Artwork Finder</h1>
+        <p class="subtitle">Search iTunes / Apple Music content and open high-resolution artwork links.</p>
+      </div>
+    </section>
+
+    <section class="panel search-panel" aria-label="Search form">
+      <form id="searchForm" class="search-form">
+        <label class="field field-wide">
+          <span>Search</span>
+          <input id="term" name="term" type="search" placeholder="Artist, album, movie, app..." autocomplete="off" required>
+        </label>
+
+        <label class="field">
+          <span>Country</span>
+          <input id="country" name="country" type="text" maxlength="2" value="us" required>
+        </label>
+
+        <label class="field">
+          <span>Media</span>
+          <select id="media" name="media">
+            <option value="all">All</option>
+            <option value="music">Music</option>
+            <option value="movie">Movie</option>
+            <option value="software">Apps</option>
+            <option value="podcast">Podcast</option>
+            <option value="audiobook">Audiobook</option>
+            <option value="ebook">Ebook</option>
+            <option value="tvShow">TV Show</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Entity</span>
+          <select id="entity" name="entity">
+            <option value="">Auto</option>
+            <option value="album">Album</option>
+            <option value="song">Song</option>
+            <option value="musicArtist">Music Artist</option>
+            <option value="movie">Movie</option>
+            <option value="software">App</option>
+            <option value="podcast">Podcast</option>
+            <option value="podcastEpisode">Podcast Episode</option>
+            <option value="audiobook">Audiobook</option>
+            <option value="ebook">Ebook</option>
+            <option value="tvSeason">TV Season</option>
+            <option value="tvEpisode">TV Episode</option>
+          </select>
+        </label>
+
+        <button class="button button-primary" type="submit">Search</button>
+      </form>
+    </section>
+
+    <section id="status" class="status" aria-live="polite"></section>
+    <section id="results" class="results" aria-label="Search results"></section>
+  </main>
+
+  <template id="resultTemplate">
+    <article class="card">
+      <div class="art-wrap">
+        <img class="art" alt="Artwork preview" loading="lazy">
+      </div>
+      <div class="card-body">
+        <h2 class="title"></h2>
+        <p class="meta"></p>
+        <p class="kind"></p>
+        <div class="links"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
